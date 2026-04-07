@@ -66,3 +66,17 @@ password.addEventListener("input", () => {
     validateField(confirmPassword, confirmPasswordError);
 });
 confirmPassword.addEventListener("input", () => validateField(confirmPassword, confirmPasswordError));
+
+form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const isUsernameValid = validateField(username, usernameError);
+    const isEmailValid = validateField(email, emailError);
+    const isPasswordValid = validateField(password, passwordError);
+    const isConfirmValid = validateField(confirmPassword, confirmPasswordError);
+
+    if (isUsernameValid && isEmailValid && isPasswordValid && isConfirmValid) {
+        alert("Registration successful! 🎉");
+
+        // Save username
+        localStorage.setItem("savedUsername", username.value);
