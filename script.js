@@ -34,16 +34,18 @@ function validateField(input, errorElement) {
         }
     }
 
-    if (input.value.trim() === "") {
-        message = "Password is required.";
-    } else if (input.value.length < 8) {
-        message = "Password must be at least 8 characters long.";
-    } else if (!/[A-Z]/.test(input.value)) {
-        message = "Password must include an uppercase letter.";
-    } else if (!/[a-z]/.test(input.value)) {
-        message = "Password must include a lowercase letter.";
-    } else if (!/[0-9]/.test(input.value)) {
-        message = "Password must include a number.";
+    if (input === password) {
+        if (input.value.trim() === "") {
+            message = "Password is required.";
+        } else if (input.value.length < 8) {
+            message = "Password must be at least 8 characters long.";
+        } else if (!/[A-Z]/.test(input.value)) {
+            message = "Password must include an uppercase letter.";
+        } else if (!/[a-z]/.test(input.value)) {
+            message = "Password must include a lowercase letter.";
+        } else if (!/[0-9]/.test(input.value)) {
+            message = "Password must include a number.";
+        }
     }
 
     if (input === confirmPassword) {
@@ -80,3 +82,6 @@ form.addEventListener("submit", (event) => {
 
         // Save username
         localStorage.setItem("savedUsername", username.value);
+    }
+});
+
